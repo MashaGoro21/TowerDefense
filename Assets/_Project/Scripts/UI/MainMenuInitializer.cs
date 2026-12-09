@@ -1,5 +1,6 @@
 using UnityEngine;
 using Economy;
+using Services;
 
 namespace UI
 {
@@ -13,7 +14,9 @@ namespace UI
 
         private void Start()
         {
-            _presenter = new MainMenuPresenter(_view, _bank, _gameSceneName);
+            SceneLoaderService sceneLoader = new SceneLoaderService();
+
+            _presenter = new MainMenuPresenter(_view, _bank, _gameSceneName, sceneLoader);
         }
 
         private void OnDestroy()

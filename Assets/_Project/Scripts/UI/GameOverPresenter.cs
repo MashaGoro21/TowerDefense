@@ -1,4 +1,4 @@
-using UnityEngine.SceneManagement;
+using Services;
 using System;
 using GameSession;
 
@@ -8,15 +8,22 @@ namespace UI
     {
         private readonly GameOverView _view;
         private readonly GameSessionManager _gameSessionManager;
+        private readonly SceneLoaderService _sceneLoader;
         private readonly string _gameSceneName;
         private readonly string _menuSceneName;
 
-        public GameOverPresenter(GameOverView view, GameSessionManager gameSessionManager, string gameSceneName, string menuSceneName)
+        public GameOverPresenter(
+            GameOverView view, 
+            GameSessionManager gameSessionManager, 
+            string gameSceneName, 
+            string menuSceneName,
+            SceneLoaderService sceneLoader)
         {
             _view = view;
             _gameSessionManager = gameSessionManager;
             _gameSceneName = gameSceneName;
             _menuSceneName = menuSceneName;
+            _sceneLoader = sceneLoader;
 
             _view.OnRestartClicked += Restart;
             _view.OnReturnToMenuClicked += ReturnToMenu;
@@ -48,12 +55,12 @@ namespace UI
 
         private void Restart()
         {
-            SceneManager.LoadScene(_gameSceneName);
+            _sceneLoader.LoadScene(_gameSceneName);
         }
 
         private void ReturnToMenu()
         {
-            SceneManager.LoadScene(_menuSceneName);
+            _sceneLoader.LoadScene(_menuSceneName);
         }
     }
 }

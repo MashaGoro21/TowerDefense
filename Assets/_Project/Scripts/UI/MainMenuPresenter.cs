@@ -1,6 +1,6 @@
 using System;
 using Economy;
-using UnityEngine.SceneManagement;
+using Services;
 using static UnityEngine.InputSystem.InputSettings;
 
 namespace UI
@@ -9,13 +9,15 @@ namespace UI
     {
         private readonly MainMenuView _view;
         private readonly Bank _bank;
+        private readonly SceneLoaderService _sceneLoader;
         private readonly string _gameSceneName;
 
-        public MainMenuPresenter(MainMenuView view, Bank bank, string gameSceneName)
+        public MainMenuPresenter(MainMenuView view, Bank bank, string gameSceneName, SceneLoaderService sceneLoader)
         {
             _view = view;
             _bank = bank;
             _gameSceneName = gameSceneName;
+            _sceneLoader = sceneLoader;
 
             _view.OnStartGameClicked += StartGame;
             _bank.OnMoneyChanged += UpdateMoney;
@@ -37,7 +39,7 @@ namespace UI
 
         private void StartGame()
         {
-            SceneManager.LoadScene(_gameSceneName);
+            _sceneLoader.LoadScene(_gameSceneName);
         }
     }
 }

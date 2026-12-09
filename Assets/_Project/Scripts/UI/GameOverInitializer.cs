@@ -1,5 +1,6 @@
 using UnityEngine;
 using GameSession;
+using Services;
 
 namespace UI
 {
@@ -14,7 +15,9 @@ namespace UI
 
         private void Start()
         {
-            _presenter = new GameOverPresenter(_view, _gameSessionManager, _gameSceneName, _menuSceneName);
+            SceneLoaderService sceneLoader = new SceneLoaderService();
+
+            _presenter = new GameOverPresenter(_view, _gameSessionManager, _gameSceneName, _menuSceneName, sceneLoader);
         }
 
         private void OnDestroy()
