@@ -40,5 +40,16 @@ namespace Models
 
             OnHealthChanged?.Invoke();
         }
+
+        public void Reset(float maxHealth)
+        {
+            if (maxHealth <= 0f)
+                throw new ArgumentOutOfRangeException(nameof(maxHealth));
+
+            MaxHealth = maxHealth;
+            CurrentHealth = maxHealth;
+
+            OnHealthChanged?.Invoke();
+        }
     }
 }

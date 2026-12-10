@@ -2,6 +2,7 @@ using System;
 using Models;
 using UnityEngine;
 using UnityEngine.AI;
+using System.Collections;
 
 namespace Enemies
 {
@@ -13,6 +14,7 @@ namespace Enemies
         private const string DEATH_PARAMETER = "Die";
 
         public event Action<Enemy> OnDied;
+        public event Action<Enemy> OnReadyToRelease;
 
         public bool IsDead => _healthModel.IsDead;
 
@@ -22,7 +24,7 @@ namespace Enemies
         [SerializeField] private float _attackDistance = 1f;
         [SerializeField] private GameObject _enemyHitEffect;
         [SerializeField] private float _enemyHitEffectLifetime = 2f;
-        [SerializeField] private float _deathDestroyDelay = 2f;
+        [SerializeField] private float _deathReleaseDelay = 2f;
 
         private GameSession.GameSessionManager _gameSessionManager;
         private Animator animator;
@@ -37,24 +39,11 @@ namespace Enemies
         {
             _healthModel = new HealthModel(_maxHealth);
             _healthModel.OnDied += Die;
-        }
 
-        private void Start()
-        {
             _agent = GetComponent<NavMeshAgent>();
             animator = GetComponentInChildren<Animator>();
-            
+
             _agent.stoppingDistance = _attackDistance;
-
-            _gameSessionManager.OnGameOver += HandleGameOver;
-            if(_gameSessionManager.IsGameOver)
-            {
-                HandleGameOver();
-                return;
-            }
-
-            _agent.SetDestination(_castleTarget.position);
-
         }
 
         private void OnDestroy()
@@ -104,6 +93,49 @@ namespace Enemies
             _gameSessionManager = gameSessionManager;
         }
 
+        public void OnSpawn()
+        {
+            _healthModel.Reset(_maxHealth);
+
+            _attackTimer = 0f;
+            _isPaused = false;
+
+            animator.speed = 1f;
+            animator.Rebind();
+            animator.ResetTrigger(DEATH_PARAMETER);
+            animator.SetBool(WALKING_PARAMETER, false);
+            animator.SetBool(ATTACKING_PARAMETER, false);
+            animator.Update(0f);
+
+            _agent.ResetPath();
+            _agent.isStopped = false;
+
+            _gameSessionManager.OnGameOver += HandleGameOver;
+
+            if (_gameSessionManager.IsGameOver)
+            {
+                HandleGameOver();
+                return;
+            }
+
+            _agent.SetDestination(_castleTarget.position);
+        }
+
+        public void OnDespawn()
+        {
+            _isPaused = true;
+
+            StopAllCoroutines();
+
+            if (_agent.isOnNavMesh)
+            {
+                _agent.isStopped = true;
+                _agent.ResetPath();
+            }
+
+            _gameSessionManager.OnGameOver -= HandleGameOver;
+        }
+
         public void TakeDamage(float damage)
         {
             if (IsDead || damage <= 0f) return;
@@ -133,7 +165,14 @@ namespace Enemies
             animator.SetBool(ATTACKING_PARAMETER, false);
             animator.SetTrigger(DEATH_PARAMETER);
 
-            Destroy(gameObject, _deathDestroyDelay);
+            StartCoroutine(ReleaseAfterDeath());
+        }
+
+        private IEnumerator ReleaseAfterDeath()
+        {
+            yield return new WaitForSeconds(_deathReleaseDelay);
+
+            OnReadyToRelease?.Invoke(this);
         }
 
         private void HandleGameOver()

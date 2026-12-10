@@ -26607,18 +26607,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8a0b7ec3465e145419d009c3ee59ccc2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Enemies.EnemySpawner
-  _enemyPrefab: {fileID: 3667245759231858800, guid: 9d15d28b8da6e8d459f42f7881529776, type: 3}
+  _enemyFactory: {fileID: 2046409397}
   _spawnPoints:
   - {fileID: 1020857000}
   - {fileID: 159160745}
   - {fileID: 1131989686}
   - {fileID: 36966783}
   _enemyRegistry: {fileID: 8403830}
-  _castleHealth: {fileID: 8135085743326250661}
-  _castleTarget: {fileID: 8135085743326250665}
   _spawnValidationStep: 0.25
   _maxSpawnOffset: 0.1
-  _gameSessionManager: {fileID: 1272011339}
 --- !u!1 &1910039296
 GameObject:
   m_ObjectHideFlags: 0
@@ -28213,6 +28210,56 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1, y: 0.6145461, z: 1}
   m_Center: {x: 0, y: 0.30727306, z: 0}
+--- !u!1 &2046409396
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2046409398}
+  - component: {fileID: 2046409397}
+  m_Layer: 0
+  m_Name: EnemyFactory
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &2046409397
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2046409396}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8b5631dffc0980b4f8faef992e5141fd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Factories.EnemyFactory
+  _enemyPrefab: {fileID: 5819264698531243284, guid: 9d15d28b8da6e8d459f42f7881529776, type: 3}
+  _castleHealth: {fileID: 8135085743326250661}
+  _castleTarget: {fileID: 8135085743326250665}
+  _gameSessionManager: {fileID: 1272011339}
+  _initialPoolSize: 15
+  _maxPoolSize: 30
+--- !u!4 &2046409398
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2046409396}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2066509318
 GameObject:
   m_ObjectHideFlags: 0
@@ -29298,6 +29345,7 @@ SceneRoots:
   - {fileID: 1034116896}
   - {fileID: 8135085743326250659}
   - {fileID: 486867636}
+  - {fileID: 2046409398}
   - {fileID: 1735075598}
   - {fileID: 1790981758}
   - {fileID: 856498545}

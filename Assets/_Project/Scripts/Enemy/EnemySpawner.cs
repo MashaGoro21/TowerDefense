@@ -1,4 +1,5 @@
 using System;
+using Factories;
 using UnityEngine;
 using UnityEngine.AI;
 using Random = UnityEngine.Random;
@@ -9,14 +10,11 @@ namespace Enemies
     {
         public event Action<Enemy> OnEnemySpawned;
 
-        [SerializeField] private GameObject _enemyPrefab;
+        [SerializeField] private EnemyFactory _enemyFactory;
         [SerializeField] private Transform[] _spawnPoints;
         [SerializeField] private EnemyRegistry _enemyRegistry;
-        [SerializeField] private Castle.CastleHealth _castleHealth;
-        [SerializeField] private Transform _castleTarget;
         [SerializeField] private float _spawnValidationStep = 0.25f;
         [SerializeField] private float _maxSpawnOffset = 0.1f;
-        [SerializeField] private GameSession.GameSessionManager _gameSessionManager;
 
         public Enemy SpawnEnemy()
         {
@@ -30,9 +28,7 @@ namespace Enemies
             if (!NavMesh.SamplePosition(position, out NavMeshHit hit, _maxSpawnOffset, NavMesh.AllAreas))
                 throw new InvalidOperationException("Enemy spawn position is outside NavMesh.");
 
-            GameObject enemyObject = Instantiate(_enemyPrefab, hit.position, Quaternion.identity);
-            Enemy enemy = enemyObject.GetComponent<Enemy>();
-            enemy.Initialize(_castleHealth, _castleTarget, _gameSessionManager);
+            Enemy enemy = _enemyFactory.Create(hit.position);
             _enemyRegistry.RegisterEnemy(enemy);
             OnEnemySpawned?.Invoke(enemy);
 
