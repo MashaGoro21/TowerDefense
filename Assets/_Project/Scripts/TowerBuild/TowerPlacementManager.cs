@@ -1,6 +1,10 @@
 using UnityEngine;
 using System.Collections.Generic;
 using System;
+using Factories;
+using Config;
+using Enemies;
+using Economy;
 
 namespace Towers
 {
@@ -9,10 +13,10 @@ namespace Towers
         public event Action OnBuildPositionSelected;
         public event Action OnTowerBuilt;
 
-        [SerializeField] private Config.TowerBuildingConfig _buildingConfig;
-        [SerializeField] private Enemies.EnemyRegistry _enemyRegistry;
+        [SerializeField] private TowerBuildingConfig _buildingConfig;
+        [SerializeField] private TowerFactory _towerFactory;
         [SerializeField] private Transform _castle;
-        [SerializeField] private Economy.Bank _bank;
+        [SerializeField] private Bank _bank;
 
         private Vector3 _selectedPosition;
         private List<TowerAttack> _towers = new List<TowerAttack>();
@@ -24,16 +28,12 @@ namespace Towers
             if (_buildingConfig == null || !_hasSelectedPosition || _isPaused) return;
             if (towerIndex < 0 || towerIndex >= _buildingConfig.AvailableTowers.Length) return;
 
-            Config.TowerConfig config = _buildingConfig.AvailableTowers[towerIndex];
+            TowerConfig config = _buildingConfig.AvailableTowers[towerIndex];
 
             if (!IsValidPosition(_selectedPosition)) return;
             if (!_bank.SpendMoney(config.Price)) return;
 
-            GameObject tower = Instantiate(config.Prefab, _selectedPosition, Quaternion.identity);
-            TowerAttack towerAttack = tower.GetComponent<TowerAttack>();
-            towerAttack.SetEnemyRegistry(_enemyRegistry);
-            towerAttack.SetConfig(config);
-
+            TowerAttack towerAttack = _towerFactory.Create(config, _selectedPosition);
             _towers.Add(towerAttack);
 
             _hasSelectedPosition = false;

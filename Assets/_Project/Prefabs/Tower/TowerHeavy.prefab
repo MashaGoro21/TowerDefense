@@ -77,9 +77,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1b7225800ee46114f92d7fe75192d7a0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TowerAttack
-  config: {fileID: 11400000, guid: eb42b7d4ecc01dd4ab8212816c97fdcd, type: 2}
-  shootEffect: {fileID: 2504214343621411470, guid: d358dbe2c293a2c45a1c58cb09f13902, type: 3}
-  firePoint: {fileID: 8176486479402778520}
+  _config: {fileID: 0}
+  _shootEffect: {fileID: 2504214343621411470, guid: d358dbe2c293a2c45a1c58cb09f13902, type: 3}
+  _firePoint: {fileID: 8176486479402778520}
+  _shootEffectLifetime: 2
 --- !u!1001 &7868724350906951933
 PrefabInstance:
   m_ObjectHideFlags: 0

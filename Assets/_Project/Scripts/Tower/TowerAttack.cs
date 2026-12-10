@@ -1,4 +1,7 @@
 using UnityEngine;
+using Factories;
+using Enemies;
+using Config;
 
 namespace Towers
 {
@@ -10,8 +13,9 @@ namespace Towers
         [SerializeField] private float _shootEffectLifetime = 2f;
 
         private float _attackTimer;
-        private Enemies.Enemy _currentTarget;
-        private Enemies.EnemyRegistry _enemyRegistry;
+        private Enemy _currentTarget;
+        private EnemyRegistry _enemyRegistry;
+        private EffectFactory _effectFactory;
         private bool _isPaused;
 
         private void Update()
@@ -31,15 +35,12 @@ namespace Towers
             }
         }
 
-        public void SetConfig(Config.TowerConfig newConfig)
+        public void Initialize(TowerConfig config, EnemyRegistry enemyRegistry, EffectFactory effectFactory)
         {
-            _config = newConfig;
+            _config = config;
+            _enemyRegistry = enemyRegistry;
+            _effectFactory = effectFactory;
             _attackTimer = 0f;
-        }
-
-        public void SetEnemyRegistry(Enemies.EnemyRegistry registry)
-        {
-            _enemyRegistry = registry;
         }
 
         public void StopAttack()
@@ -73,12 +74,7 @@ namespace Towers
         {
             if (_currentTarget == null || _currentTarget.IsDead) return;
 
-            if (_shootEffect != null)
-            {
-                GameObject effect = Instantiate(_shootEffect, _firePoint.position, Quaternion.identity);
-                Destroy(effect, _shootEffectLifetime);
-            }
-
+            _effectFactory.Play(_shootEffect, _firePoint.position, Quaternion.identity, _shootEffectLifetime);
             _currentTarget.TakeDamage(_config.AttackDamage);
         }
     }

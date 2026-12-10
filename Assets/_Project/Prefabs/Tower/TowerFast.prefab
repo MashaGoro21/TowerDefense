@@ -46,9 +46,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1b7225800ee46114f92d7fe75192d7a0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TowerAttack
-  config: {fileID: 11400000, guid: ef2f4db0ec431814083cc967f370db43, type: 2}
-  shootEffect: {fileID: 2504214343621411470, guid: d358dbe2c293a2c45a1c58cb09f13902, type: 3}
-  firePoint: {fileID: 7598074993837112805}
+  _config: {fileID: 0}
+  _shootEffect: {fileID: 2504214343621411470, guid: d358dbe2c293a2c45a1c58cb09f13902, type: 3}
+  _firePoint: {fileID: 7598074993837112805}
+  _shootEffectLifetime: 2
 --- !u!1 &2512267445773881177
 GameObject:
   m_ObjectHideFlags: 0
