@@ -1,5 +1,6 @@
 using Models;
 using System;
+using Factories;
 using UnityEngine;
 
 namespace Castle
@@ -12,7 +13,8 @@ namespace Castle
         public float MaxHealth => _healthModel.MaxHealth;
         public float CurrentHealth => _healthModel.CurrentHealth;
         public bool IsDestroyed => _healthModel.IsDead;
-        
+
+        [SerializeField] private EffectFactory _effectFactory;
         [SerializeField] private GameObject _castleHitEffect;
         [SerializeField] private float _castleHitEffectLifetime = 2f;
         [SerializeField] private Config.CastleConfig _config;
@@ -39,12 +41,7 @@ namespace Castle
             if (IsDestroyed || damage <= 0f) return;
 
             _healthModel.TakeDamage(damage);
-
-            if (_castleHitEffect != null)
-            {
-                GameObject effect = Instantiate(_castleHitEffect, transform.position, Quaternion.identity);
-                Destroy(effect, _castleHitEffectLifetime);
-            }
+            _effectFactory.Play(_castleHitEffect, transform.position, Quaternion.identity, _castleHitEffectLifetime);
         }
 
         public void UpgradeHealth(float amount)

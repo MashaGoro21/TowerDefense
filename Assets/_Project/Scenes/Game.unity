@@ -669,6 +669,39 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1.0000002, y: 0.19999999, z: 1.0000002}
   m_Center: {x: 0, y: 0.099999994, z: 0}
+--- !u!1 &51843131
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 51843132}
+  m_Layer: 0
+  m_Name: Factories
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &51843132
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 51843131}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -0.83838, y: 0.23597, z: 0.10396}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 2046409398}
+  - {fileID: 1967659514}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &65655675
 GameObject:
   m_ObjectHideFlags: 0
@@ -27215,6 +27248,52 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1, y: 0.19999999, z: 1}
   m_Center: {x: 0, y: 0.099999994, z: 0}
+--- !u!1 &1967659512
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1967659514}
+  - component: {fileID: 1967659513}
+  m_Layer: 0
+  m_Name: EffectFactory
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1967659513
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1967659512}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ca1691ba3152a784b80ff0fc374aa2ff, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Factories.EffectFactory
+  _defaultCapacity: 10
+  _maxPoolSize: 50
+--- !u!4 &1967659514
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1967659512}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 51843132}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1980461255
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -28241,6 +28320,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Factories.EnemyFactory
   _enemyPrefab: {fileID: 5819264698531243284, guid: 9d15d28b8da6e8d459f42f7881529776, type: 3}
   _castleHealth: {fileID: 8135085743326250661}
+  _effectFactory: {fileID: 1967659513}
   _castleTarget: {fileID: 8135085743326250665}
   _gameSessionManager: {fileID: 1272011339}
   _initialPoolSize: 15
@@ -28253,12 +28333,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2046409396}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0.83838, y: -0.23597, z: -0.10396}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 51843132}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2066509318
 GameObject:
@@ -29260,6 +29340,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 11400000, guid: 35f7619ff1e14934aae568823504793a, type: 2}
     - target: {fileID: 5085092964652523885, guid: 1690c136ee571c24783aa9b4edc88136, type: 3}
+      propertyPath: _effectFactory
+      value: 
+      objectReference: {fileID: 1967659513}
+    - target: {fileID: 5085092964652523885, guid: 1690c136ee571c24783aa9b4edc88136, type: 3}
       propertyPath: gameOverManager
       value: 
       objectReference: {fileID: 801088497}
@@ -29287,6 +29371,10 @@ PrefabInstance:
       propertyPath: enemyRegistry
       value: 
       objectReference: {fileID: 8403830}
+    - target: {fileID: 5920121082592599751, guid: 1690c136ee571c24783aa9b4edc88136, type: 3}
+      propertyPath: _effectFactory
+      value: 
+      objectReference: {fileID: 1967659513}
     - target: {fileID: 5920121082592599751, guid: 1690c136ee571c24783aa9b4edc88136, type: 3}
       propertyPath: _enemyRegistry
       value: 
@@ -29343,9 +29431,9 @@ SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
   - {fileID: 1034116896}
+  - {fileID: 51843132}
   - {fileID: 8135085743326250659}
   - {fileID: 486867636}
-  - {fileID: 2046409398}
   - {fileID: 1735075598}
   - {fileID: 1790981758}
   - {fileID: 856498545}

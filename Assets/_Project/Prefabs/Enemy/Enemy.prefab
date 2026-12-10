@@ -33,6 +33,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 2572987240074079404}
+  - {fileID: 2826928536067422723}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!195 &6064107776599317001
@@ -69,12 +70,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 21ea65201d6198c4091c8279101fc788, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Enemy
-  health: 100
-  attackDamage: 10
-  attackInterval: 1.5
-  attackDistance: 1.4
-  coinReward: 20
-  enemyHitEffect: {fileID: 8791802859087666345, guid: ae07f2a45f14a82428409cfe410e6002, type: 3}
+  _maxHealth: 100
+  _attackDamage: 10
+  _attackInterval: 1.5
+  _attackDistance: 1
+  _enemyHitEffect: {fileID: 8791802859087666345, guid: ae07f2a45f14a82428409cfe410e6002, type: 3}
+  _enemyHitEffectLifetime: 2
+  _firePoint: {fileID: 2826928536067422723}
+  _deathReleaseDelay: 2
 --- !u!136 &5116307433926970428
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -98,6 +101,37 @@ CapsuleCollider:
   m_Height: 1.0232985
   m_Direction: 1
   m_Center: {x: -0.00007855892, y: 0.45062602, z: 0}
+--- !u!1 &4576769851203470973
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2826928536067422723}
+  m_Layer: 0
+  m_Name: FirePoint
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2826928536067422723
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4576769851203470973}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0.65, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 4113545243591150873}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &2611998990904265543
 PrefabInstance:
   m_ObjectHideFlags: 0

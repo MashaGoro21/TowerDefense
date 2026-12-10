@@ -1,5 +1,7 @@
 using System;
 using Models;
+using Factories;
+using GameSession;
 using UnityEngine;
 using UnityEngine.AI;
 using System.Collections;
@@ -24,9 +26,11 @@ namespace Enemies
         [SerializeField] private float _attackDistance = 1f;
         [SerializeField] private GameObject _enemyHitEffect;
         [SerializeField] private float _enemyHitEffectLifetime = 2f;
+        [SerializeField] private Transform _firePoint;
         [SerializeField] private float _deathReleaseDelay = 2f;
 
-        private GameSession.GameSessionManager _gameSessionManager;
+        private EffectFactory _effectFactory;
+        private GameSessionManager _gameSessionManager;
         private Animator animator;
         private float _attackTimer;
         private NavMeshAgent _agent;
@@ -86,11 +90,13 @@ namespace Enemies
         public void Initialize(
             Castle.CastleHealth castleHealthReference, 
             Transform target, 
-            GameSession.GameSessionManager gameSessionManager)
+            GameSessionManager gameSessionManager,
+            EffectFactory effectFactory)
         {
             _castleHealth = castleHealthReference;
             _castleTarget = target;
             _gameSessionManager = gameSessionManager;
+            _effectFactory = effectFactory;
         }
 
         public void OnSpawn()
@@ -141,12 +147,7 @@ namespace Enemies
             if (IsDead || damage <= 0f) return;
 
             _healthModel.TakeDamage(damage);
-
-            if (_enemyHitEffect != null)
-            {
-                GameObject effect = Instantiate(_enemyHitEffect, transform.position, Quaternion.identity);
-                Destroy(effect, _enemyHitEffectLifetime);
-            }
+            _effectFactory.Play(_enemyHitEffect, _firePoint.position, Quaternion.identity, _enemyHitEffectLifetime);
         }
 
         private void AttackCastle()

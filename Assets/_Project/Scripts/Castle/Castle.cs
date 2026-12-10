@@ -1,5 +1,7 @@
 using UnityEngine;
 using Models;
+using Factories;
+using Config;
 
 namespace Castle
 {
@@ -9,7 +11,8 @@ namespace Castle
         public float AttackInterval => _attackModel.AttackInterval;
         public float AttackDamage => _attackModel.AttackDamage;
         
-        [SerializeField] private Config.CastleConfig _config;
+        [SerializeField] private CastleConfig _config;
+        [SerializeField] private EffectFactory _effectFactory;
         [SerializeField] private GameObject _shootEffect;
         [SerializeField] private Transform _firePoint;
         [SerializeField] private Enemies.EnemyRegistry _enemyRegistry;
@@ -84,12 +87,7 @@ namespace Castle
         {
             if (_currentTarget == null || _currentTarget.IsDead) return;
 
-            if (_shootEffect != null)
-            {
-                GameObject effect = Instantiate(_shootEffect, _firePoint.position, Quaternion.identity);
-                Destroy(effect, _shootEffectLifetime);
-            }
-
+            _effectFactory.Play(_shootEffect, _firePoint.position, Quaternion.identity, _shootEffectLifetime);
             _currentTarget.TakeDamage(AttackDamage);
         }
     }

@@ -11,6 +11,7 @@ namespace Factories
     {
         [SerializeField] private Enemy _enemyPrefab;
         [SerializeField] private CastleHealth _castleHealth;
+        [SerializeField] private EffectFactory _effectFactory;
         [SerializeField] private Transform _castleTarget;
         [SerializeField] private GameSessionManager _gameSessionManager;
         [SerializeField] private int _initialPoolSize = 15;
@@ -48,7 +49,7 @@ namespace Factories
         {
             Enemy enemy = Instantiate(_enemyPrefab, _poolContainer);
             enemy.gameObject.SetActive(false);
-            enemy.Initialize(_castleHealth, _castleTarget, _gameSessionManager);
+            enemy.Initialize(_castleHealth, _castleTarget, _gameSessionManager, _effectFactory);
             enemy.OnReadyToRelease += Release;
 
             return enemy;
