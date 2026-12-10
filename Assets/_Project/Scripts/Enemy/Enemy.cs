@@ -25,7 +25,6 @@ namespace Enemies
         [SerializeField] private float _attackInterval = 1.5f;
         [SerializeField] private float _attackDistance = 1f;
         [SerializeField] private GameObject _enemyHitEffect;
-        [SerializeField] private float _enemyHitEffectLifetime = 2f;
         [SerializeField] private Transform _firePoint;
         [SerializeField] private float _deathReleaseDelay = 2f;
 
@@ -38,9 +37,12 @@ namespace Enemies
         private Castle.CastleHealth _castleHealth;
         private HealthModel _healthModel;
         private bool _isPaused;
+        private WaitForSeconds _deathReleaseWait;
 
         private void Awake()
         {
+            _deathReleaseWait = new WaitForSeconds(_deathReleaseDelay);
+
             _healthModel = new HealthModel(_maxHealth);
             _healthModel.OnDied += Die;
 
@@ -147,7 +149,7 @@ namespace Enemies
             if (IsDead || damage <= 0f) return;
 
             _healthModel.TakeDamage(damage);
-            _effectFactory.Play(_enemyHitEffect, _firePoint.position, Quaternion.identity, _enemyHitEffectLifetime);
+            _effectFactory.Play(_enemyHitEffect, _firePoint.position);
         }
 
         private void AttackCastle()
@@ -171,7 +173,7 @@ namespace Enemies
 
         private IEnumerator ReleaseAfterDeath()
         {
-            yield return new WaitForSeconds(_deathReleaseDelay);
+            yield return _deathReleaseWait;
 
             OnReadyToRelease?.Invoke(this);
         }

@@ -10,7 +10,6 @@ namespace Towers
         [SerializeField] private Config.TowerConfig _config;
         [SerializeField] private GameObject _shootEffect;
         [SerializeField] private Transform _firePoint;
-        [SerializeField] private float _shootEffectLifetime = 2f;
 
         private float _attackTimer;
         private Enemy _currentTarget;
@@ -74,7 +73,7 @@ namespace Towers
         {
             if (_currentTarget == null || _currentTarget.IsDead) return;
 
-            _effectFactory.Play(_shootEffect, _firePoint.position, Quaternion.identity, _shootEffectLifetime);
+            _effectFactory.Play(_shootEffect, _firePoint.position);
             _currentTarget.TakeDamage(_config.AttackDamage);
         }
     }

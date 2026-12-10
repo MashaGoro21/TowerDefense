@@ -27324,7 +27324,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ca1691ba3152a784b80ff0fc374aa2ff, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Factories.EffectFactory
-  _defaultCapacity: 10
+  _effectPrefabs:
+  - {fileID: 2433282508537954060, guid: 3ef3ae421f71c5c4e97fe12dc2fc6312, type: 3}
+  - {fileID: 8791802859087666345, guid: ae07f2a45f14a82428409cfe410e6002, type: 3}
+  - {fileID: 2504214343621411470, guid: d358dbe2c293a2c45a1c58cb09f13902, type: 3}
+  _initialPoolSize: 10
   _maxPoolSize: 50
 --- !u!4 &1967659514
 Transform:

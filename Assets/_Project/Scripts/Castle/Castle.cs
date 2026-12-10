@@ -17,7 +17,6 @@ namespace Castle
         [SerializeField] private Transform _firePoint;
         [SerializeField] private Enemies.EnemyRegistry _enemyRegistry;
         [SerializeField] private float _minAttackInterval = 0.1f;
-        [SerializeField] private float _shootEffectLifetime = 2f;
 
         private float _attackTimer;
         private Enemies.Enemy _currentTarget;
@@ -87,7 +86,7 @@ namespace Castle
         {
             if (_currentTarget == null || _currentTarget.IsDead) return;
 
-            _effectFactory.Play(_shootEffect, _firePoint.position, Quaternion.identity, _shootEffectLifetime);
+            _effectFactory.Play(_shootEffect, _firePoint.position);
             _currentTarget.TakeDamage(AttackDamage);
         }
     }

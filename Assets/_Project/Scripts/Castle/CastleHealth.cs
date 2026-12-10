@@ -16,7 +16,6 @@ namespace Castle
 
         [SerializeField] private EffectFactory _effectFactory;
         [SerializeField] private GameObject _castleHitEffect;
-        [SerializeField] private float _castleHitEffectLifetime = 2f;
         [SerializeField] private Config.CastleConfig _config;
 
         private HealthModel _healthModel;
@@ -41,7 +40,7 @@ namespace Castle
             if (IsDestroyed || damage <= 0f) return;
 
             _healthModel.TakeDamage(damage);
-            _effectFactory.Play(_castleHitEffect, transform.position, Quaternion.identity, _castleHitEffectLifetime);
+            _effectFactory.Play(_castleHitEffect, transform.position);
         }
 
         public void UpgradeHealth(float amount)

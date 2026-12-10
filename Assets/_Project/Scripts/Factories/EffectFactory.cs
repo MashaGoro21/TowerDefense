@@ -7,14 +7,27 @@ namespace Factories
 {
     public class EffectFactory : MonoBehaviour
     {
-        [SerializeField] private int _defaultCapacity = 10;
+        [SerializeField] private GameObject[] _effectPrefabs;
+        [SerializeField] private int _initialPoolSize = 10;
         [SerializeField] private int _maxPoolSize = 50;
 
         private Dictionary<GameObject, ObjectPool<GameObject>> _pools;
+        private float _effectLifeTime = 2f;
+        private WaitForSeconds _effectLifetimeWait;
 
         private void Awake()
         {
+            _effectLifetimeWait = new WaitForSeconds(_effectLifeTime);
+
             _pools = new Dictionary<GameObject, ObjectPool<GameObject>>();
+
+            foreach(GameObject prefab in _effectPrefabs)
+            {
+                if (prefab == null || _pools.ContainsKey(prefab)) continue;
+
+                ObjectPool<GameObject> pool = GetPool(prefab);
+                PrewarmPool(pool);
+            }
         }
 
         private ObjectPool<GameObject> GetPool(GameObject prefab)
@@ -28,7 +41,7 @@ namespace Factories
                 OnReleaseEffect,
                 OnDestroyEffect,
                 true,
-                _defaultCapacity,
+                _initialPoolSize,
                 _maxPoolSize
             );
 
@@ -57,7 +70,7 @@ namespace Factories
 
         private IEnumerator ReleaseAfterDelay(GameObject effect, ObjectPool<GameObject> pool, float lifetime)
         {
-            yield return new WaitForSeconds(lifetime);
+            yield return _effectLifetimeWait;
 
             pool.Release(effect);
         }
@@ -76,17 +89,32 @@ namespace Factories
             _pools.Clear();
         }
 
-        public void Play(GameObject prefab, Vector3 position, Quaternion rotation, float lifetime)
+        private void PrewarmPool(ObjectPool<GameObject> pool)
+        {
+            List<GameObject> effects = new List<GameObject>(_initialPoolSize);
+
+            for(int i = 0; i < _initialPoolSize; i++)
+            {
+                effects.Add(pool.Get());
+            }
+
+            foreach(GameObject effect in effects)
+            {
+                pool.Release(effect);
+            }
+        }
+
+        public void Play(GameObject prefab, Vector3 position)
         {
             if (prefab == null) return;
 
             ObjectPool<GameObject> pool = GetPool(prefab);
             GameObject effect = pool.Get();
 
-            effect.transform.SetPositionAndRotation(position, rotation);
+            effect.transform.SetPositionAndRotation(position, Quaternion.identity);
             effect.SetActive(true);
 
-            StartCoroutine(ReleaseAfterDelay(effect, pool, lifetime));
+            StartCoroutine(ReleaseAfterDelay(effect, pool, _effectLifeTime));
         }
     }
 }
