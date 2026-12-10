@@ -68,7 +68,7 @@ namespace Factories
             Destroy(effect);
         }
 
-        private IEnumerator ReleaseAfterDelay(GameObject effect, ObjectPool<GameObject> pool, float lifetime)
+        private IEnumerator ReleaseAfterDelay(GameObject effect, ObjectPool<GameObject> pool)
         {
             yield return _effectLifetimeWait;
 
@@ -114,7 +114,7 @@ namespace Factories
             effect.transform.SetPositionAndRotation(position, Quaternion.identity);
             effect.SetActive(true);
 
-            StartCoroutine(ReleaseAfterDelay(effect, pool, _effectLifeTime));
+            StartCoroutine(ReleaseAfterDelay(effect, pool));
         }
     }
 }
