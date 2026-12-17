@@ -1,13 +1,12 @@
 using System.Collections.Generic;
-using UnityEngine;
 
 namespace Enemies
 {
-    public class EnemyRegistry : MonoBehaviour
+    public class EnemyRegistry
     {
         public IReadOnlyList<Enemy> Enemies => _enemies;
         
-        private List<Enemy> _enemies = new List<Enemy>();
+        private readonly List<Enemy> _enemies = new List<Enemy>();
 
         public void RegisterEnemy(Enemy enemy)
         {

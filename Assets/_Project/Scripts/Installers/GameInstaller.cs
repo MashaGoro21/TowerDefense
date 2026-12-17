@@ -21,13 +21,13 @@ namespace Installers {
         [SerializeField] private PlayerInputHandler _playerInputHandler;
         
         [SerializeField] private EnemyFactory _enemyFactory;
-        [SerializeField] private EnemyRegistry _enemyRegistry;
         [SerializeField] private EnemySpawner _enemySpawner;
 
         [SerializeField] private Castle.Castle _castle;
         [SerializeField] private CastleHealth _castleHealth;
         [SerializeField] private CastleClick _castleClick;
         [SerializeField] private CastleUpgradeManager _castleUpgradeManager;
+        [SerializeField] private CastleConfig _castleConfig;
 
         [SerializeField] private TowerFactory _towerFactory;
         [SerializeField] private TowerPlacementManager _towerPlacementManager;
@@ -50,13 +50,14 @@ namespace Installers {
             Container.BindInstance(_playerInputHandler);
             
             Container.BindInstance(_enemyFactory);
-            Container.BindInstance(_enemyRegistry);
+            Container.Bind<EnemyRegistry>().AsSingle();
             Container.BindInstance(_enemySpawner);
             
             Container.BindInstance(_castle);
             Container.BindInstance(_castleHealth);
             Container.BindInstance(_castleClick);
             Container.BindInstance(_castleUpgradeManager);
+            Container.BindInstance(_castleConfig);
             
             Container.BindInstance(_towerFactory);
             Container.BindInstance(_towerPlacementManager);

@@ -17,8 +17,8 @@ namespace Castle
         public bool IsDestroyed => _healthModel.IsDead;
 
         [SerializeField] private GameObject _castleHitEffect;
-        [SerializeField] private CastleConfig _config;
 
+        private CastleConfig _config;
         private EffectFactory _effectFactory;
         private HealthModel _healthModel;
 
@@ -38,9 +38,10 @@ namespace Castle
         }
 
         [Inject]
-        public void Construct(EffectFactory effectFactory)
+        public void Construct(EffectFactory effectFactory, CastleConfig config)
         {
             _effectFactory = effectFactory;
+            _config = config;
         }
 
         public void TakeDamage(float damage)

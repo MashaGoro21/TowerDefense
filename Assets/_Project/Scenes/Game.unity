@@ -214,50 +214,6 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1, y: 0.19999999, z: 1}
   m_Center: {x: 0, y: 0.099999994, z: 0}
---- !u!1 &8403828
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 8403829}
-  - component: {fileID: 8403830}
-  m_Layer: 0
-  m_Name: EnemyRegistry
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &8403829
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8403828}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1034116896}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &8403830
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8403828}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0ffafd12329955448b2c93f32b6794ce, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EnemyRegistry
 --- !u!1001 &9027203
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -12690,7 +12646,6 @@ Transform:
   m_Children:
   - {fileID: 929692555}
   - {fileID: 2066509319}
-  - {fileID: 8403829}
   - {fileID: 257589541}
   - {fileID: 586406207}
   - {fileID: 1272011340}
@@ -12845,12 +12800,12 @@ MonoBehaviour:
   _gameSessionManager: {fileID: 1272011339}
   _playerInputHandler: {fileID: 586406208}
   _enemyFactory: {fileID: 2046409397}
-  _enemyRegistry: {fileID: 8403830}
   _enemySpawner: {fileID: 1902871297}
   _castle: {fileID: 8135085743326250663}
   _castleHealth: {fileID: 8135085743326250661}
   _castleClick: {fileID: 8135085743326250660}
   _castleUpgradeManager: {fileID: 902186279}
+  _castleConfig: {fileID: 11400000, guid: 35f7619ff1e14934aae568823504793a, type: 2}
   _towerFactory: {fileID: 818390057}
   _towerPlacementManager: {fileID: 257589540}
   _towerBuildingConfig: {fileID: 11400000, guid: f69e067ea439fd64cb115a2dbc7aa81f, type: 2}
@@ -29301,7 +29256,7 @@ PrefabInstance:
     - target: {fileID: 5920121082592599751, guid: 1690c136ee571c24783aa9b4edc88136, type: 3}
       propertyPath: enemyRegistry
       value: 
-      objectReference: {fileID: 8403830}
+      objectReference: {fileID: 0}
     - target: {fileID: 5920121082592599751, guid: 1690c136ee571c24783aa9b4edc88136, type: 3}
       propertyPath: _effectFactory
       value: 
@@ -29309,7 +29264,7 @@ PrefabInstance:
     - target: {fileID: 5920121082592599751, guid: 1690c136ee571c24783aa9b4edc88136, type: 3}
       propertyPath: _enemyRegistry
       value: 
-      objectReference: {fileID: 8403830}
+      objectReference: {fileID: 0}
     - target: {fileID: 8915838378102885281, guid: 1690c136ee571c24783aa9b4edc88136, type: 3}
       propertyPath: m_Name
       value: Castle

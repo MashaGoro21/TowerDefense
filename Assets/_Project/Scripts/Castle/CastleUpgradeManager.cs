@@ -33,8 +33,7 @@ namespace Castle
                 DamageLevel)
             : 0;
 
-        [SerializeField] private CastleConfig _config;
-
+        private CastleConfig _config;
         private Castle _castle;
         private Bank _bank;
         private CastleHealth _castleHealth;
@@ -50,11 +49,12 @@ namespace Castle
         }
 
         [Inject]
-        public void Construct(Castle castle, CastleHealth castleHealth, Bank bank)
+        public void Construct(Castle castle, CastleHealth castleHealth, Bank bank, CastleConfig config)
         {
             _castle = castle;
             _castleHealth = castleHealth;
             _bank = bank;
+            _config = config;
         }
 
         public bool UpgradeHealth()

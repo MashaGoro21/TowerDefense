@@ -13,13 +13,13 @@ namespace Castle
         public float AttackInterval => _attackModel.AttackInterval;
         public float AttackDamage => _attackModel.AttackDamage;
         
-        [SerializeField] private CastleConfig _config;
         [SerializeField] private GameObject _shootEffect;
         [SerializeField] private Transform _firePoint;
         [SerializeField] private float _minAttackInterval = 0.1f;
 
         private EnemyRegistry _enemyRegistry;
         private EffectFactory _effectFactory;
+        private CastleConfig _config;
         private float _attackTimer;
         private Enemy _currentTarget;
         private CastleHealth _castleHealth;
@@ -47,11 +47,16 @@ namespace Castle
         }
 
         [Inject]
-        public void Construct(EffectFactory effectFactory, EnemyRegistry enemyRegistry, CastleHealth castleHealth)
+        public void Construct(
+            EffectFactory effectFactory, 
+            EnemyRegistry enemyRegistry, 
+            CastleHealth castleHealth, 
+            CastleConfig config)
         {
             _effectFactory = effectFactory;
             _enemyRegistry = enemyRegistry;
             _castleHealth = castleHealth;
+            _config = config;
         }
 
         public void UpgradeAttackSpeed(float amount)

@@ -45,7 +45,7 @@ namespace Economy
 
         private void HandleMoneyChanged()
         {
-            PlayerPrefs.SetInt("Money", _model.Money);
+            PlayerPrefs.SetInt(MONEY_SAVE_KEY, _model.Money);
             PlayerPrefs.Save();
 
             OnMoneyChanged?.Invoke();

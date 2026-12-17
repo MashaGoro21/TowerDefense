@@ -15,11 +15,11 @@ namespace Towers
 
         [SerializeField] private Transform _castle;
 
+        private readonly List<TowerAttack> _towers = new List<TowerAttack>();
         private TowerFactory _towerFactory;
         private TowerBuildingConfig _buildingConfig;
         private Bank _bank;
         private Vector3 _selectedPosition;
-        private List<TowerAttack> _towers = new List<TowerAttack>();
         private bool _hasSelectedPosition;
         private bool _isPaused;
 
