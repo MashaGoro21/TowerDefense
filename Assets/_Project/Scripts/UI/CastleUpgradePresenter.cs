@@ -1,30 +1,27 @@
 using System;
 using Castle;
 using Economy;
+using Zenject;
 
 namespace UI
 {
-    public class CastleUpgradePresenter : IDisposable
+    public class CastleUpgradePresenter : IInitializable, IDisposable
     {
         private readonly CastleUpgradeView _view;
         private readonly CastleUpgradeManager _upgradeManager;
         private readonly Bank _bank;
+        private readonly CastleClick _castleClick;
 
-        public CastleUpgradePresenter(CastleUpgradeView view, CastleUpgradeManager upgradeManager, Bank bank)
+        public CastleUpgradePresenter(
+            CastleUpgradeView view, 
+            CastleUpgradeManager upgradeManager, 
+            Bank bank, 
+            CastleClick castleClick)
         {
             _view = view;
             _upgradeManager = upgradeManager;
             _bank = bank;
-
-            _view.OnHealthClicked += BuyHealth;
-            _view.OnAttackSpeedClicked += BuyAttackSpeed;
-            _view.OnDamageClicked += BuyDamage;
-            _view.OnCloseClicked += ClosePanel;
-
-            _bank.OnMoneyChanged += RefreshView;
-
-            _view.ClosePanel();
-            RefreshView();
+            _castleClick = castleClick;
         }
 
         public void OpenPanel()
@@ -46,6 +43,21 @@ namespace UI
             _view.OnCloseClicked -= ClosePanel;
 
             _bank.OnMoneyChanged -= RefreshView;
+            _castleClick.OnCastleClicked -= OpenPanel;
+        }
+
+        public void Initialize()
+        {
+            _view.OnHealthClicked += BuyHealth;
+            _view.OnAttackSpeedClicked += BuyAttackSpeed;
+            _view.OnDamageClicked += BuyDamage;
+            _view.OnCloseClicked += ClosePanel;
+
+            _bank.OnMoneyChanged += RefreshView;
+            _castleClick.OnCastleClicked += OpenPanel;
+
+            _view.ClosePanel();
+            RefreshView();
         }
 
         private void BuyHealth()

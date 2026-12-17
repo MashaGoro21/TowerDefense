@@ -1,6 +1,13 @@
 using Models;
+using Castle;
+using Enemies;
+using Economy;
+using Input;
+using Config;
+using Towers;
 using System;
 using UnityEngine;
+using Zenject;
 
 namespace GameSession
 {
@@ -13,20 +20,19 @@ namespace GameSession
         public int EnemiesKilled { get; private set; }
         public int Reward { get; private set; }
 
-        [SerializeField] private Castle.CastleHealth _castleHealth;
-        [SerializeField] private Castle.Castle _castle;
-        [SerializeField] private Towers.TowerPlacementManager _towerPlacementManager;
-        [SerializeField] private Enemies.WaveManager _waveManager;
-        [SerializeField] private Economy.Bank _bank;
-        [SerializeField] private Config.GameOverConfig _config;
-        [SerializeField] private Input.PlayerInputHandler _playerInputHandler;
-        [SerializeField] private Castle.CastleUpgradeManager _castleUpgradeManager;
-
+        [SerializeField] private GameOverConfig _config;
+        
+        private CastleHealth _castleHealth;
+        private Castle.Castle _castle;
+        private TowerPlacementManager _towerPlacementManager;
+        private WaveManager _waveManager;
+        private Bank _bank;
+        private PlayerInputHandler _playerInputHandler;
+        private CastleUpgradeManager _castleUpgradeManager;
         private RewardCalculator _rewardCalculator;
 
         private void Awake()
         {
-            _rewardCalculator = new RewardCalculator();
             _castleHealth.OnDestroyed += HandleGameOver;
         }
 
@@ -60,6 +66,27 @@ namespace GameSession
 
             _bank.AddMoney(Reward);
             OnGameOver?.Invoke();
+        }
+
+        [Inject]
+        public void Construct(
+            CastleHealth castleHealth,
+            Castle.Castle castle,
+            TowerPlacementManager towerPlacementManager,
+            WaveManager waveManager,
+            Bank bank,
+            PlayerInputHandler playerInputHandler,
+            CastleUpgradeManager castleUpgradeManager,
+            RewardCalculator rewardCalculator)
+        {
+            _castleHealth = castleHealth;
+            _castle = castle;
+            _towerPlacementManager = towerPlacementManager;
+            _waveManager = waveManager;
+            _bank = bank;
+            _playerInputHandler = playerInputHandler;
+            _castleUpgradeManager = castleUpgradeManager;
+            _rewardCalculator = rewardCalculator;
         }
     }
 }

@@ -2,9 +2,11 @@ using System;
 using Models;
 using Factories;
 using GameSession;
+using Castle;
 using UnityEngine;
 using UnityEngine.AI;
 using System.Collections;
+using Zenject;
 
 namespace Enemies
 {
@@ -89,14 +91,14 @@ namespace Enemies
             }
         }
 
-        public void Initialize(
-            Castle.CastleHealth castleHealthReference, 
-            Transform target, 
+        [Inject]
+        public void Construct(
+            CastleHealth castleHealth,
             GameSessionManager gameSessionManager,
             EffectFactory effectFactory)
         {
-            _castleHealth = castleHealthReference;
-            _castleTarget = target;
+            _castleHealth = castleHealth;
+            _castleTarget = castleHealth.transform;
             _gameSessionManager = gameSessionManager;
             _effectFactory = effectFactory;
         }

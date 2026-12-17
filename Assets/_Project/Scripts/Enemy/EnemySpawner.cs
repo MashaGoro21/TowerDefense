@@ -2,6 +2,7 @@ using System;
 using Factories;
 using UnityEngine;
 using UnityEngine.AI;
+using Zenject;
 using Random = UnityEngine.Random;
 
 namespace Enemies
@@ -10,11 +11,19 @@ namespace Enemies
     {
         public event Action<Enemy> OnEnemySpawned;
 
-        [SerializeField] private EnemyFactory _enemyFactory;
         [SerializeField] private Transform[] _spawnPoints;
-        [SerializeField] private EnemyRegistry _enemyRegistry;
         [SerializeField] private float _spawnValidationStep = 0.25f;
         [SerializeField] private float _maxSpawnOffset = 0.1f;
+
+        private EnemyFactory _enemyFactory;
+        private EnemyRegistry _enemyRegistry;
+
+        [Inject]
+        public void Construct(EnemyFactory enemyFactory, EnemyRegistry enemyRegistry)
+        {
+            _enemyFactory = enemyFactory;
+            _enemyRegistry = enemyRegistry;
+        }
 
         public Enemy SpawnEnemy()
         {

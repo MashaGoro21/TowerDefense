@@ -1,7 +1,9 @@
 using Models;
 using System;
 using Factories;
+using Config;
 using UnityEngine;
+using Zenject;
 
 namespace Castle
 {
@@ -14,10 +16,10 @@ namespace Castle
         public float CurrentHealth => _healthModel.CurrentHealth;
         public bool IsDestroyed => _healthModel.IsDead;
 
-        [SerializeField] private EffectFactory _effectFactory;
         [SerializeField] private GameObject _castleHitEffect;
-        [SerializeField] private Config.CastleConfig _config;
+        [SerializeField] private CastleConfig _config;
 
+        private EffectFactory _effectFactory;
         private HealthModel _healthModel;
 
         private void Awake()
@@ -33,6 +35,12 @@ namespace Castle
         {
             _healthModel.OnHealthChanged -= HandleHealthChanged;
             _healthModel.OnDied -= HandleDestroyed;
+        }
+
+        [Inject]
+        public void Construct(EffectFactory effectFactory)
+        {
+            _effectFactory = effectFactory;
         }
 
         public void TakeDamage(float damage)

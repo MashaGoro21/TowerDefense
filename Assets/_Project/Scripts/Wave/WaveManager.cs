@@ -2,6 +2,7 @@ using Models;
 using System;
 using System.Collections;
 using UnityEngine;
+using Zenject;
 
 namespace Enemies
 {
@@ -21,11 +22,11 @@ namespace Enemies
         public bool IsBetweenWaves { get; private set; }
         public float TimeUntilNextWave { get; private set; }
 
-        [SerializeField] private EnemySpawner _enemySpawner;
         [SerializeField] private int[] _enemiesPerWave = { 5, 10, 15 };
         [SerializeField] private float _spawnInterval = 2f;
         [SerializeField] private float _timeBetweenWaves = 10f;
 
+        private EnemySpawner _enemySpawner;
         private WaitForSeconds _spawnWait;
         private WaveModel _model;
 
@@ -44,6 +45,12 @@ namespace Enemies
             }
 
             StartCoroutine(PlayWaves());
+        }
+
+        [Inject]
+        public void Construct(EnemySpawner enemySpawner)
+        {
+            _enemySpawner = enemySpawner;
         }
 
         public void RegisterEnemyDeath()

@@ -2,15 +2,16 @@ using UnityEngine;
 using Factories;
 using Enemies;
 using Config;
+using Zenject;
 
 namespace Towers
 {
     public class TowerAttack : MonoBehaviour
     {
-        [SerializeField] private Config.TowerConfig _config;
         [SerializeField] private GameObject _shootEffect;
         [SerializeField] private Transform _firePoint;
 
+        private TowerConfig _config;
         private float _attackTimer;
         private Enemy _currentTarget;
         private EnemyRegistry _enemyRegistry;
@@ -34,7 +35,8 @@ namespace Towers
             }
         }
 
-        public void Initialize(TowerConfig config, EnemyRegistry enemyRegistry, EffectFactory effectFactory)
+        [Inject]
+        public void Construct(TowerConfig config, EnemyRegistry enemyRegistry, EffectFactory effectFactory)
         {
             _config = config;
             _enemyRegistry = enemyRegistry;

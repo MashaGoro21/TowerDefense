@@ -1,7 +1,9 @@
 using UnityEngine;
 using Models;
 using Factories;
+using Enemies;
 using Config;
+using Zenject;
 
 namespace Castle
 {
@@ -12,21 +14,20 @@ namespace Castle
         public float AttackDamage => _attackModel.AttackDamage;
         
         [SerializeField] private CastleConfig _config;
-        [SerializeField] private EffectFactory _effectFactory;
         [SerializeField] private GameObject _shootEffect;
         [SerializeField] private Transform _firePoint;
-        [SerializeField] private Enemies.EnemyRegistry _enemyRegistry;
         [SerializeField] private float _minAttackInterval = 0.1f;
 
+        private EnemyRegistry _enemyRegistry;
+        private EffectFactory _effectFactory;
         private float _attackTimer;
-        private Enemies.Enemy _currentTarget;
+        private Enemy _currentTarget;
         private CastleHealth _castleHealth;
         private CastleAttackModel _attackModel;
         private bool _isPaused;
 
         private void Awake()
         {
-            _castleHealth = GetComponent<CastleHealth>();
             _attackModel = new CastleAttackModel(_config.AttackDamage, _config.AttackInterval, _minAttackInterval);
         }
 
@@ -43,6 +44,14 @@ namespace Castle
                 AttackEnemy();
                 _attackTimer = AttackInterval;
             }
+        }
+
+        [Inject]
+        public void Construct(EffectFactory effectFactory, EnemyRegistry enemyRegistry, CastleHealth castleHealth)
+        {
+            _effectFactory = effectFactory;
+            _enemyRegistry = enemyRegistry;
+            _castleHealth = castleHealth;
         }
 
         public void UpgradeAttackSpeed(float amount)

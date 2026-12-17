@@ -4,21 +4,19 @@ using GameSession;
 using UnityEngine;
 using UnityEngine.Pool;
 using System.Collections.Generic;
+using Zenject;
 
 namespace Factories
 {
     public class EnemyFactory : MonoBehaviour
     {
         [SerializeField] private Enemy _enemyPrefab;
-        [SerializeField] private CastleHealth _castleHealth;
-        [SerializeField] private EffectFactory _effectFactory;
-        [SerializeField] private Transform _castleTarget;
-        [SerializeField] private GameSessionManager _gameSessionManager;
         [SerializeField] private int _initialPoolSize = 15;
         [SerializeField] private int _maxPoolSize = 30;
 
         private ObjectPool<Enemy> _pool;
         private Transform _poolContainer;
+        private DiContainer _container;
 
         private void Awake()
         {
@@ -47,9 +45,8 @@ namespace Factories
 
         private Enemy CreateEnemy()
         {
-            Enemy enemy = Instantiate(_enemyPrefab, _poolContainer);
+            Enemy enemy = _container.InstantiatePrefabForComponent<Enemy>(_enemyPrefab.gameObject, _poolContainer);
             enemy.gameObject.SetActive(false);
-            enemy.Initialize(_castleHealth, _castleTarget, _gameSessionManager, _effectFactory);
             enemy.OnReadyToRelease += Release;
 
             return enemy;
@@ -101,6 +98,12 @@ namespace Factories
             enemy.OnSpawn();
 
             return enemy;
+        }
+
+        [Inject]
+        public void Construct(DiContainer container)
+        {
+            _container = container;
         }
     }
 }

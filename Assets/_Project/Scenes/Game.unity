@@ -703,54 +703,6 @@ Transform:
   - {fileID: 818390056}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &65655675
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 65655676}
-  - component: {fileID: 65655677}
-  m_Layer: 0
-  m_Name: CastleUpgradeInitializer
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &65655676
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 65655675}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1034116896}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &65655677
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 65655675}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b1d135ca187190c46948f6df6da95cba, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::UI.CastleUpgradeInitializer
-  _view: {fileID: 801088495}
-  _upgradeManager: {fileID: 902186279}
-  _bank: {fileID: 2066509320}
-  _castleClick: {fileID: 8135085743326250660}
 --- !u!1001 &76745160
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2703,8 +2655,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ece82f9ad2526794688c45cc650e7bec, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Economy.EnemyRewardManager
-  _enemySpawner: {fileID: 1902871297}
-  _bank: {fileID: 2066509320}
   _coinReward: 20
 --- !u!1 &257589539
 GameObject:
@@ -2735,10 +2685,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6038b387b331dfc40a67d848a3f23abe, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TowerPlacementManager
-  _buildingConfig: {fileID: 11400000, guid: f69e067ea439fd64cb115a2dbc7aa81f, type: 2}
-  _towerFactory: {fileID: 818390057}
   _castle: {fileID: 8135085743326250665}
-  _bank: {fileID: 2066509320}
 --- !u!4 &257589541
 Transform:
   m_ObjectHideFlags: 0
@@ -6901,8 +6848,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Input.PlayerInputHandle
   _mainCamera: {fileID: 330585545}
-  _towerPlacementManager: {fileID: 257589540}
-  _castleClick: {fileID: 8135085743326250660}
   _groundLayer:
     serializedVersion: 2
     m_Bits: 8
@@ -9757,8 +9702,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1fffea2ec03c3b847a3aad19c300be51, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Factories.TowerFactory
-  _enemyRegistry: {fileID: 8403830}
-  _effectFactory: {fileID: 1967659513}
 --- !u!1001 &819476657
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -11828,7 +11771,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 62a7790bea15cc64f8deb27c9198418a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WaveManager
-  _enemySpawner: {fileID: 1902871297}
   _enemiesPerWave: 050000000a0000000f000000
   _spawnInterval: 2
   _timeBetweenWaves: 10
@@ -11942,54 +11884,6 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1, y: 0.19999999, z: 1}
   m_Center: {x: 0, y: 0.099999994, z: 0}
---- !u!1 &932387392
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 932387393}
-  - component: {fileID: 932387394}
-  m_Layer: 0
-  m_Name: TowerBuildInitializer
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &932387393
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 932387392}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1034116896}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &932387394
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 932387392}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b468d6757b00d0e47be98193b988dace, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::UI.TowerBuildInitializer
-  _view: {fileID: 801088496}
-  _placementManager: {fileID: 257589540}
-  _buildingConfig: {fileID: 11400000, guid: f69e067ea439fd64cb115a2dbc7aa81f, type: 2}
-  _bank: {fileID: 2066509320}
 --- !u!1001 &971620724
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -12802,10 +12696,7 @@ Transform:
   - {fileID: 1272011340}
   - {fileID: 1902871296}
   - {fileID: 255705063}
-  - {fileID: 65655676}
-  - {fileID: 932387393}
-  - {fileID: 1684212705}
-  - {fileID: 1474719513}
+  - {fileID: 1042896261}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1036615040
@@ -12903,6 +12794,104 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1, y: 0.19999999, z: 1}
   m_Center: {x: 0, y: 0.099999994, z: 0}
+--- !u!1 &1042896260
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1042896261}
+  - component: {fileID: 1042896263}
+  - component: {fileID: 1042896262}
+  m_Layer: 0
+  m_Name: SceneContext
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1042896261
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1042896260}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1034116896}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1042896262
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1042896260}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ba73406fb21c3b14ea3ec3cdcbbb8c7e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GameInstaller
+  _bank: {fileID: 2066509320}
+  _waveManager: {fileID: 929692554}
+  _effectFactory: {fileID: 1967659513}
+  _gameSessionManager: {fileID: 1272011339}
+  _playerInputHandler: {fileID: 586406208}
+  _enemyFactory: {fileID: 2046409397}
+  _enemyRegistry: {fileID: 8403830}
+  _enemySpawner: {fileID: 1902871297}
+  _castle: {fileID: 8135085743326250663}
+  _castleHealth: {fileID: 8135085743326250661}
+  _castleClick: {fileID: 8135085743326250660}
+  _castleUpgradeManager: {fileID: 902186279}
+  _towerFactory: {fileID: 818390057}
+  _towerPlacementManager: {fileID: 257589540}
+  _towerBuildingConfig: {fileID: 11400000, guid: f69e067ea439fd64cb115a2dbc7aa81f, type: 2}
+  _gameHUDView: {fileID: 801088493}
+  _castleUpgradeView: {fileID: 801088495}
+  _towerBuildView: {fileID: 801088496}
+  _gameOverView: {fileID: 801088497}
+  _gameSceneName: Game
+  _menuSceneName: MainMenu
+--- !u!114 &1042896263
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1042896260}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 89715ad69b973a14899afa2c6730b30b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Zenject::Zenject.SceneContext
+  _scriptableObjectInstallers: []
+  _monoInstallers:
+  - {fileID: 1042896262}
+  _installerPrefabs: []
+  _autoRun: 1
+  OnPreInstall:
+    m_PersistentCalls:
+      m_Calls: []
+  OnPostInstall:
+    m_PersistentCalls:
+      m_Calls: []
+  OnPreResolve:
+    m_PersistentCalls:
+      m_Calls: []
+  OnPostResolve:
+    m_PersistentCalls:
+      m_Calls: []
+  _parentNewObjectsUnderSceneContext: 0
+  _contractNames: []
+  _parentContractNames: []
 --- !u!1001 &1044643798
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -17529,14 +17518,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 49088c6592034574cbf350052f0a0f42, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameSession.GameSessionManager
-  _castleHealth: {fileID: 8135085743326250661}
-  _castle: {fileID: 8135085743326250663}
-  _towerPlacementManager: {fileID: 257589540}
-  _waveManager: {fileID: 929692554}
-  _bank: {fileID: 2066509320}
   _config: {fileID: 11400000, guid: 80587f88c81a3d84a9497234c070950e, type: 2}
-  _playerInputHandler: {fileID: 586406208}
-  _castleUpgradeManager: {fileID: 902186279}
 --- !u!4 &1272011340
 Transform:
   m_ObjectHideFlags: 0
@@ -20227,54 +20209,6 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1, y: 0.29601645, z: 1}
   m_Center: {x: 0, y: 0.14800823, z: 0}
---- !u!1 &1474719512
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1474719513}
-  - component: {fileID: 1474719514}
-  m_Layer: 0
-  m_Name: GameOverInitializer
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1474719513
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1474719512}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1034116896}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1474719514
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1474719512}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 56cdaf36526c57d4e9db858a5f165604, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::UI.GameOverInitializer
-  _view: {fileID: 801088497}
-  _gameSessionManager: {fileID: 1272011339}
-  _gameSceneName: Game
-  _menuSceneName: MainMenu
 --- !u!1001 &1475869728
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -22978,54 +22912,6 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1, y: 0.19999999, z: 1}
   m_Center: {x: 0, y: 0.099999994, z: 0}
---- !u!1 &1684212704
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1684212705}
-  - component: {fileID: 1684212706}
-  m_Layer: 0
-  m_Name: GameHUDInitializer
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1684212705
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1684212704}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1034116896}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1684212706
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1684212704}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ee208870fd2f2f84c93757a10882234c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::UI.GameHUDInitializer
-  _view: {fileID: 801088493}
-  _waveManager: {fileID: 929692554}
-  _bank: {fileID: 2066509320}
-  _castleHealth: {fileID: 8135085743326250661}
 --- !u!1001 &1687137134
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -26687,13 +26573,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8a0b7ec3465e145419d009c3ee59ccc2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Enemies.EnemySpawner
-  _enemyFactory: {fileID: 2046409397}
   _spawnPoints:
   - {fileID: 1020857000}
   - {fileID: 159160745}
   - {fileID: 1131989686}
   - {fileID: 36966783}
-  _enemyRegistry: {fileID: 8403830}
   _spawnValidationStep: 0.25
   _maxSpawnOffset: 0.1
 --- !u!1 &1910039296
@@ -28370,10 +28254,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Factories.EnemyFactory
   _enemyPrefab: {fileID: 5819264698531243284, guid: 9d15d28b8da6e8d459f42f7881529776, type: 3}
-  _castleHealth: {fileID: 8135085743326250661}
-  _effectFactory: {fileID: 1967659513}
-  _castleTarget: {fileID: 8135085743326250665}
-  _gameSessionManager: {fileID: 1272011339}
   _initialPoolSize: 15
   _maxPoolSize: 30
 --- !u!4 &2046409398

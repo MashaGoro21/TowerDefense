@@ -2,11 +2,11 @@ using System;
 using Config;
 using Economy;
 using Towers;
-using UI;
+using Zenject;
 
 namespace UI
 {
-    public class TowerBuildPresenter : IDisposable
+    public class TowerBuildPresenter : IInitializable, IDisposable
     {
         private readonly TowerBuildView _view;
         private readonly TowerPlacementManager _placementManager;
@@ -23,16 +23,6 @@ namespace UI
             _placementManager = placementManager;
             _buildingConfig = buildingConfig;
             _bank = bank;
-
-            CreateTowerButtons();
-
-            _view.OnTowerSelected += BuildTower;
-            _view.OnCloseClicked += CancelPlacement;
-
-            _placementManager.OnBuildPositionSelected += OpenPanel;
-            _placementManager.OnTowerBuilt += ClosePanel;
-
-            _bank.OnMoneyChanged += RefreshView;
         }
 
         public void Dispose()
@@ -44,6 +34,19 @@ namespace UI
             _placementManager.OnTowerBuilt -= ClosePanel;
 
             _bank.OnMoneyChanged -= RefreshView;
+        }
+
+        public void Initialize()
+        {
+            CreateTowerButtons();
+
+            _view.OnTowerSelected += BuildTower;
+            _view.OnCloseClicked += CancelPlacement;
+
+            _placementManager.OnBuildPositionSelected += OpenPanel;
+            _placementManager.OnTowerBuilt += ClosePanel;
+
+            _bank.OnMoneyChanged += RefreshView;
         }
 
         private void CreateTowerButtons()

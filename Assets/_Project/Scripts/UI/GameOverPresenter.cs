@@ -1,10 +1,11 @@
 using Services;
 using System;
 using GameSession;
+using Zenject;
 
 namespace UI
 {
-    public class GameOverPresenter : IDisposable
+    public class GameOverPresenter : IInitializable, IDisposable
     {
         private readonly GameOverView _view;
         private readonly GameSessionManager _gameSessionManager;
@@ -24,13 +25,6 @@ namespace UI
             _gameSceneName = gameSceneName;
             _menuSceneName = menuSceneName;
             _sceneLoader = sceneLoader;
-
-            _view.OnRestartClicked += Restart;
-            _view.OnReturnToMenuClicked += ReturnToMenu;
-            _gameSessionManager.OnGameOver += ShowGameOver;
-
-            if (_gameSessionManager.IsGameOver) ShowGameOver();
-            else _view.ClosePanel();
         }
 
         public void Dispose()
@@ -38,6 +32,16 @@ namespace UI
             _view.OnRestartClicked -= Restart;
             _view.OnReturnToMenuClicked -= ReturnToMenu;
             _gameSessionManager.OnGameOver -= ShowGameOver;
+        }
+
+        public void Initialize()
+        {
+            _view.OnRestartClicked += Restart;
+            _view.OnReturnToMenuClicked += ReturnToMenu;
+            _gameSessionManager.OnGameOver += ShowGameOver;
+
+            if (_gameSessionManager.IsGameOver) ShowGameOver();
+            else _view.ClosePanel();
         }
 
         private void ShowGameOver()

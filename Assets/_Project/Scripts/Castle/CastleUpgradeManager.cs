@@ -1,5 +1,8 @@
 using Models;
+using Economy;
 using UnityEngine;
+using Config;
+using Zenject;
 
 namespace Castle
 {
@@ -30,21 +33,28 @@ namespace Castle
                 DamageLevel)
             : 0;
 
-        [SerializeField] private Config.CastleConfig _config;
-        [SerializeField] private Castle _castle;
-        [SerializeField] private Economy.Bank _bank;
+        [SerializeField] private CastleConfig _config;
 
+        private Castle _castle;
+        private Bank _bank;
         private CastleHealth _castleHealth;
         private CastleUpgradeModel _model;
         private bool _isPaused;
 
         private void Awake()
         {
-            _castleHealth = _castle.GetComponent<CastleHealth>();
             _model = new CastleUpgradeModel(
                 _config.HealthUpgrade.MaxLevel, 
                 _config.AttackSpeedUpgrade.MaxLevel, 
                 _config.DamageUpgrade.MaxLevel);
+        }
+
+        [Inject]
+        public void Construct(Castle castle, CastleHealth castleHealth, Bank bank)
+        {
+            _castle = castle;
+            _castleHealth = castleHealth;
+            _bank = bank;
         }
 
         public bool UpgradeHealth()

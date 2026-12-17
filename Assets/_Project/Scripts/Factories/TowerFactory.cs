@@ -1,22 +1,28 @@
 using Config;
-using Enemies;
 using Towers;
 using UnityEngine;
+using Zenject;
 
 namespace Factories
 {
     public class TowerFactory : MonoBehaviour
     {
-        [SerializeField] private EnemyRegistry _enemyRegistry;
-        [SerializeField] private EffectFactory _effectFactory;
+        private DiContainer _container;
+
+        [Inject]
+        public void Construct(DiContainer container)
+        {
+            _container = container;
+        }
 
         public TowerAttack Create(TowerConfig config, Vector3 position)
         {
-            GameObject tower = Instantiate(config.Prefab, position, Quaternion.identity);
-            TowerAttack towerAttack = tower.GetComponent<TowerAttack>();
-            towerAttack.Initialize(config, _enemyRegistry, _effectFactory);
-
-            return towerAttack;
+            return _container.InstantiatePrefabForComponent<TowerAttack>(
+                config.Prefab,
+                position,
+                Quaternion.identity,
+                null,
+                new object[] { config });
         }
     }
 }

@@ -3,8 +3,8 @@ using System.Collections.Generic;
 using System;
 using Factories;
 using Config;
-using Enemies;
 using Economy;
+using Zenject;
 
 namespace Towers
 {
@@ -13,15 +13,23 @@ namespace Towers
         public event Action OnBuildPositionSelected;
         public event Action OnTowerBuilt;
 
-        [SerializeField] private TowerBuildingConfig _buildingConfig;
-        [SerializeField] private TowerFactory _towerFactory;
         [SerializeField] private Transform _castle;
-        [SerializeField] private Bank _bank;
 
+        private TowerFactory _towerFactory;
+        private TowerBuildingConfig _buildingConfig;
+        private Bank _bank;
         private Vector3 _selectedPosition;
         private List<TowerAttack> _towers = new List<TowerAttack>();
         private bool _hasSelectedPosition;
         private bool _isPaused;
+
+        [Inject]
+        public void Construct(TowerFactory towerFactory, Bank bank, TowerBuildingConfig buildingConfig)
+        {
+            _towerFactory = towerFactory;
+            _bank = bank;
+            _buildingConfig = buildingConfig;
+        }    
 
         public void BuildTower(int towerIndex)
         {

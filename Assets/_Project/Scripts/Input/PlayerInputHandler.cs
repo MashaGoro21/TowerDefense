@@ -3,17 +3,17 @@ using Towers;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
+using Zenject;
 
 namespace Input
 {
     public class PlayerInputHandler : MonoBehaviour
     {
         [SerializeField] private Camera _mainCamera;
-        [SerializeField] private TowerPlacementManager _towerPlacementManager;
-        [SerializeField] private CastleClick _castleClick;
         [SerializeField] private LayerMask _groundLayer;
         [SerializeField] private float _maxRaycastDistance = 500f;
 
+        private TowerPlacementManager _towerPlacementManager;
         private bool _isPaused;
 
         private void Update()
@@ -39,6 +39,12 @@ namespace Input
             {
                 _towerPlacementManager.TrySelectGroundPosition(hit.point);
             }
+        }
+
+        [Inject]
+        public void Construct(TowerPlacementManager towerPlacementManager)
+        {
+            _towerPlacementManager = towerPlacementManager;
         }
 
         public void StopInput()

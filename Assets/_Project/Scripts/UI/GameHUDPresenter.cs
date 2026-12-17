@@ -3,10 +3,11 @@ using UnityEngine;
 using Enemies;
 using Economy;
 using Castle;
+using Zenject;
 
 namespace UI
 {
-    public class GameHUDPresenter : IDisposable
+    public class GameHUDPresenter : IInitializable, IDisposable
     {
         private readonly GameHUDView _view;
         private readonly WaveManager _waveManager;
@@ -19,7 +20,19 @@ namespace UI
             _waveManager = waveManager;
             _bank = bank;
             _castleHealth = castleHealth;
+        }
 
+        public void Dispose()
+        {
+            _waveManager.OnWaveChanged -= UpdateWave;
+            _waveManager.OnEnemiesChanged -= UpdateEnemies;
+            _waveManager.OnNextWaveTimerChanged -= UpdateNextWaveTimer;
+            _bank.OnMoneyChanged -= UpdateMoney;
+            _castleHealth.OnHealthChanged -= UpdateCastleHP;
+        }
+
+        public void Initialize()
+        {
             _waveManager.OnWaveChanged += UpdateWave;
             _waveManager.OnEnemiesChanged += UpdateEnemies;
             _waveManager.OnNextWaveTimerChanged += UpdateNextWaveTimer;
@@ -31,15 +44,6 @@ namespace UI
             UpdateMoney();
             UpdateCastleHP();
             UpdateNextWaveTimer();
-        }
-
-        public void Dispose()
-        {
-            _waveManager.OnWaveChanged -= UpdateWave;
-            _waveManager.OnEnemiesChanged -= UpdateEnemies;
-            _waveManager.OnNextWaveTimerChanged -= UpdateNextWaveTimer;
-            _bank.OnMoneyChanged -= UpdateMoney;
-            _castleHealth.OnHealthChanged -= UpdateCastleHP;
         }
 
         private void UpdateWave()
