@@ -1,11 +1,11 @@
 using System;
 using Economy;
 using Services;
-using static UnityEngine.InputSystem.InputSettings;
+using Zenject;
 
 namespace UI
 {
-    public class MainMenuPresenter : IDisposable
+    public class MainMenuPresenter : IInitializable, IDisposable
     {
         private readonly MainMenuView _view;
         private readonly Bank _bank;
@@ -18,7 +18,10 @@ namespace UI
             _bank = bank;
             _gameSceneName = gameSceneName;
             _sceneLoader = sceneLoader;
+        }
 
+        public void Initialize()
+        {
             _view.OnStartGameClicked += StartGame;
             _bank.OnMoneyChanged += UpdateMoney;
 
