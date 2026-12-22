@@ -90,7 +90,7 @@ namespace Enemies
                 OnWaveChanged?.Invoke();
                 OnEnemiesChanged?.Invoke();
 
-                while(EnemiesSpawned < EnemiesInWave)
+                while (EnemiesSpawned < EnemiesInWave)
                 {
                     cancellationToken.ThrowIfCancellationRequested();
 
@@ -99,34 +99,36 @@ namespace Enemies
                         enemy.OnDied += OnEnemyDied;
                     _model.RegisterEnemySpawn();
 
-                    await UniTask.WaitUntil(() => _model.IsWaveCompleted, cancellationToken: cancellationToken);
-
-                    _model.CompleteWave();
-
-                    if(i < _model.TotalWaves - 1)
-                    {
-                        IsBetweenWaves = true;
-                        TimeUntilNextWave = _timeBetweenWaves;
-
-                        while(TimeUntilNextWave > 0f)
-                        {
-                            TimeUntilNextWave -= Time.deltaTime;
-                            OnNextWaveTimerChanged?.Invoke();
-
-                            await UniTask.NextFrame(cancellationToken: cancellationToken);
-                        }
-
-                        TimeUntilNextWave = 0f;
-                        IsBetweenWaves = false;
-
-                        OnNextWaveTimerChanged?.Invoke();
-                    }
+                    await UniTask.Delay(TimeSpan.FromSeconds(_spawnInterval), cancellationToken: cancellationToken);
                 }
 
-                cancellationToken.ThrowIfCancellationRequested();
+                await UniTask.WaitUntil(() => _model.IsWaveCompleted, cancellationToken: cancellationToken);
+                
+                _model.CompleteWave();
 
-                OnAllWavesCompleted?.Invoke();
+                if(i < _model.TotalWaves - 1)
+                {
+                    IsBetweenWaves = true;
+                    TimeUntilNextWave = _timeBetweenWaves;
+
+                    while(TimeUntilNextWave > 0f)
+                    {
+                        TimeUntilNextWave -= Time.deltaTime;
+                        OnNextWaveTimerChanged?.Invoke();
+
+                        await UniTask.NextFrame(cancellationToken: cancellationToken);
+                    }
+
+                    TimeUntilNextWave = 0f;
+                    IsBetweenWaves = false;
+
+                    OnNextWaveTimerChanged?.Invoke();
+                }
             }
+
+            cancellationToken.ThrowIfCancellationRequested();
+
+            OnAllWavesCompleted?.Invoke();
         }
 
         private void CancelWaves()

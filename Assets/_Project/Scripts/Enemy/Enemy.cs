@@ -55,6 +55,8 @@ namespace Enemies
 
         private void OnDestroy()
         {
+            CancelDeathRelease();
+
             _healthModel.OnDied -= Die;
             _gameSessionManager.OnGameOver -= HandleGameOver;
         }
