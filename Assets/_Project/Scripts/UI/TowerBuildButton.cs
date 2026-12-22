@@ -7,7 +7,7 @@ namespace UI
 {
     public class TowerBuildButton : MonoBehaviour
     {
-        public event Action<int> OnTowerSelected;
+        public Action<int> OnTowerSelected;
         
         [SerializeField] private Image _preview;
         [SerializeField] private TMP_Text _towerText;
