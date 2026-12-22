@@ -11,6 +11,7 @@ namespace Enemies
         public event Action OnWaveChanged;
         public event Action OnEnemiesChanged;
         public event Action OnNextWaveTimerChanged;
+        public event Action OnAllWavesCompleted;
 
         public int CurrentWave => _model.CurrentWave;
         public int TotalWaves => _model.TotalWaves;
@@ -107,6 +108,8 @@ namespace Enemies
                     OnNextWaveTimerChanged?.Invoke();
                 }
             }
+
+            OnAllWavesCompleted?.Invoke();
         }
 
         private void OnEnemyDied(Enemy enemy)

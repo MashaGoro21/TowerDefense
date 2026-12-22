@@ -52,6 +52,7 @@ namespace UI
 
             string rewardText = $"Meta coins earned: {_gameSessionManager.Reward}";
 
+            _view.ShowTitle(_gameSessionManager.IsVictory);
             _view.ShowResults(wavesText, killsText, rewardText);
             _view.HideHUD();
             _view.OpenPanel();

@@ -16,6 +16,7 @@ namespace GameSession
         public event Action OnGameOver;
 
         public bool IsGameOver { get; private set; }
+        public bool IsVictory { get; private set; }
         public int WavesCompleted { get; private set; }
         public int EnemiesKilled { get; private set; }
         public int Reward { get; private set; }
@@ -33,19 +34,32 @@ namespace GameSession
 
         private void Awake()
         {
-            _castleHealth.OnDestroyed += HandleGameOver;
+            _castleHealth.OnDestroyed += HandleDefeat;
+            _waveManager.OnAllWavesCompleted += HandleVictory;
         }
 
         private void OnDestroy()
         {
-            _castleHealth.OnDestroyed -= HandleGameOver;
+            _castleHealth.OnDestroyed -= HandleDefeat;
+            _waveManager.OnAllWavesCompleted -= HandleVictory;
         }
 
-        private void HandleGameOver()
+        private void HandleVictory()
+        {
+            HandleGameOver(true);
+        }
+
+        private void HandleDefeat()
+        {
+            HandleGameOver(false);
+        }
+
+        private void HandleGameOver(bool isVictory)
         {
             if (IsGameOver) return;
 
             IsGameOver = true;
+            IsVictory = isVictory;
 
             _waveManager.StopWaves();
             _castle.StopAttack();

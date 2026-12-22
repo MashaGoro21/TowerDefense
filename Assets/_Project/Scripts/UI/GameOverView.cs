@@ -12,6 +12,8 @@ namespace UI
 
         [SerializeField] private GameObject _gameOverPanel;
         [SerializeField] private GameObject _gameHUD;
+        [SerializeField] private GameObject _victoryText;
+        [SerializeField] private GameObject _gameOverText;
         [SerializeField] private TMP_Text _wavesText;
         [SerializeField] private TMP_Text _killsText;
         [SerializeField] private TMP_Text _rewardText;
@@ -28,6 +30,12 @@ namespace UI
         {
             _restartButton.onClick.RemoveListener(HandleRestartClick);
             _returnToMenuButton.onClick.RemoveListener(HandleReturnToMenuClick);
+        }
+
+        public void ShowTitle(bool isVictory)
+        {
+            _victoryText.SetActive(isVictory);
+            _gameOverText.SetActive(!isVictory);
         }
 
         public void ShowResults(string wavesText, string killsText, string rewardText)
