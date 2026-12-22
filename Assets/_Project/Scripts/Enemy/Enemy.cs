@@ -37,7 +37,7 @@ namespace Enemies
         private float _attackTimer;
         private NavMeshAgent _agent;
         private Transform _castleTarget;
-        private Castle.CastleHealth _castleHealth;
+        private CastleHealth _castleHealth;
         private HealthModel _healthModel;
         private bool _isPaused;
         private CancellationTokenSource _deathReleaseCts;
@@ -152,6 +152,7 @@ namespace Enemies
             if (IsDead || damage <= 0f) return;
 
             _healthModel.TakeDamage(damage);
+
             _effectFactory.Play(_enemyHitEffect, _firePoint.position);
         }
 

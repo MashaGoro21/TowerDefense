@@ -55,6 +55,7 @@ namespace UI
         private void UpdateEnemies()
         {
             string text = $"Enemies {_waveManager.EnemiesKilled}/{_waveManager.EnemiesInWave}";
+
             _view.ShowEnemies(text);
         }
 

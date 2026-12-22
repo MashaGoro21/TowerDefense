@@ -96,7 +96,9 @@ namespace Enemies
 
                     Enemy enemy = _enemySpawner.SpawnEnemy();
                     if (_subscribedEnemies.Add(enemy))
+                    {
                         enemy.OnDied += OnEnemyDied;
+                    }
                     _model.RegisterEnemySpawn();
 
                     await UniTask.Delay(TimeSpan.FromSeconds(_spawnInterval), cancellationToken: cancellationToken);

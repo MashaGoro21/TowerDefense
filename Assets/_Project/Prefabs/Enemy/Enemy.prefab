@@ -75,9 +75,9 @@ MonoBehaviour:
   _attackInterval: 1.5
   _attackDistance: 1
   _enemyHitEffect: {fileID: 8791802859087666345, guid: ae07f2a45f14a82428409cfe410e6002, type: 3}
-  _enemyHitEffectLifetime: 2
   _firePoint: {fileID: 2826928536067422723}
   _deathReleaseDelay: 2
+  _modelRoot: {fileID: 1850165809126106936}
 --- !u!136 &5116307433926970428
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -232,6 +232,11 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 1260494087029335101}
   m_SourcePrefab: {fileID: 100100000, guid: 9fa732cd0fd3eee428a625b5e6d34791, type: 3}
+--- !u!4 &1850165809126106936 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 4436805663696350335, guid: 9fa732cd0fd3eee428a625b5e6d34791, type: 3}
+  m_PrefabInstance: {fileID: 2611998990904265543}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &2572987240074079404 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 9fa732cd0fd3eee428a625b5e6d34791, type: 3}
