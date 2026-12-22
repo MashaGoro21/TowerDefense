@@ -21,7 +21,7 @@ namespace Economy
 
         private void OnDisable()
         {
-            _enemySpawner.OnEnemySpawned -= HandleEnemyDied;
+            _enemySpawner.OnEnemySpawned -= HandleEnemySpawned;
 
             foreach (Enemy enemy in _subscribedEnemies)
                 enemy.OnDied -= HandleEnemyDied;
