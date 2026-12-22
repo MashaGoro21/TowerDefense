@@ -2,6 +2,7 @@ using Models;
 using System;
 using System.Collections;
 using UnityEngine;
+using System.Collections.Generic;
 using Zenject;
 
 namespace Enemies
@@ -27,6 +28,8 @@ namespace Enemies
         [SerializeField] private float _spawnInterval = 2f;
         [SerializeField] private float _timeBetweenWaves = 10f;
 
+        private readonly HashSet<Enemy> _subscribedEnemies = new();
+
         private EnemySpawner _enemySpawner;
         private WaitForSeconds _spawnWait;
         private WaveModel _model;
@@ -48,6 +51,12 @@ namespace Enemies
             StartCoroutine(PlayWaves());
         }
 
+        private void OnDisable()
+        {
+            StopAllCoroutines();
+            ClearEnemySubscriptions();
+        }
+
         [Inject]
         public void Construct(EnemySpawner enemySpawner)
         {
@@ -63,6 +72,8 @@ namespace Enemies
         public void StopWaves()
         {
             StopAllCoroutines();
+            ClearEnemySubscriptions();
+
             IsBetweenWaves = false;
             TimeUntilNextWave = 0f;
             OnNextWaveTimerChanged?.Invoke();
@@ -80,7 +91,8 @@ namespace Enemies
                 while (EnemiesSpawned < EnemiesInWave)
                 {
                     Enemy enemy = _enemySpawner.SpawnEnemy();
-                    enemy.OnDied += OnEnemyDied;
+                    if(_subscribedEnemies.Add(enemy))
+                        enemy.OnDied += OnEnemyDied;
                     _model.RegisterEnemySpawn();
 
                     yield return _spawnWait;
@@ -114,9 +126,19 @@ namespace Enemies
 
         private void OnEnemyDied(Enemy enemy)
         {
+            if (!_subscribedEnemies.Remove(enemy)) return;
+
             enemy.OnDied -= OnEnemyDied;
             _enemySpawner.UnregisterEnemy(enemy);
             RegisterEnemyDeath();
+        }
+
+        private void ClearEnemySubscriptions()
+        {
+            foreach (Enemy enemy in _subscribedEnemies)
+                enemy.OnDied -= OnEnemyDied;
+
+            _subscribedEnemies.Clear();
         }
     }
 }

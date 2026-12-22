@@ -1,5 +1,6 @@
 using Enemies;
 using UnityEngine;
+using System.Collections.Generic;
 using Zenject;
 
 namespace Economy
@@ -7,6 +8,8 @@ namespace Economy
     public class EnemyRewardManager : MonoBehaviour
     {
         [SerializeField] private int _coinReward = 20;
+
+        private readonly HashSet<Enemy> _subscribedEnemies = new();
 
         private EnemySpawner _enemySpawner;
         private Bank _bank;
@@ -18,16 +21,24 @@ namespace Economy
 
         private void OnDisable()
         {
-            _enemySpawner.OnEnemySpawned -= HandleEnemySpawned;
+            _enemySpawner.OnEnemySpawned -= HandleEnemyDied;
+
+            foreach (Enemy enemy in _subscribedEnemies)
+                enemy.OnDied -= HandleEnemyDied;
+
+            _subscribedEnemies.Clear();
         }
 
         private void HandleEnemySpawned(Enemy enemy)
         {
-            enemy.OnDied += HandleEnemyDied;
+            if(_subscribedEnemies.Add(enemy))
+                enemy.OnDied += HandleEnemyDied;
         }
 
         private void HandleEnemyDied(Enemy enemy)
         {
+            if (!_subscribedEnemies.Remove(enemy)) return;
+
             enemy.OnDied -= HandleEnemyDied;
             _bank.AddMoney(_coinReward);
         }
