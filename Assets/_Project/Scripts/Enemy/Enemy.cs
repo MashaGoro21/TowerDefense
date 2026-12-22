@@ -5,7 +5,8 @@ using GameSession;
 using Castle;
 using UnityEngine;
 using UnityEngine.AI;
-using System.Collections;
+using Cysharp.Threading.Tasks;
+using System.Threading;
 using Zenject;
 
 namespace Enemies
@@ -39,12 +40,10 @@ namespace Enemies
         private Castle.CastleHealth _castleHealth;
         private HealthModel _healthModel;
         private bool _isPaused;
-        private WaitForSeconds _deathReleaseWait;
+        private CancellationTokenSource _deathReleaseCts;
 
         private void Awake()
         {
-            _deathReleaseWait = new WaitForSeconds(_deathReleaseDelay);
-
             _healthModel = new HealthModel(_maxHealth);
             _healthModel.OnDied += Die;
 
@@ -135,7 +134,7 @@ namespace Enemies
         {
             _isPaused = true;
 
-            StopAllCoroutines();
+            CancelDeathRelease();
 
             if (_agent.isOnNavMesh)
             {
@@ -170,14 +169,25 @@ namespace Enemies
             animator.SetBool(ATTACKING_PARAMETER, false);
             animator.SetTrigger(DEATH_PARAMETER);
 
-            StartCoroutine(ReleaseAfterDeath());
+            _deathReleaseCts = new CancellationTokenSource();
+            ReleaseAfterDeathAsync(_deathReleaseCts.Token).Forget();
         }
 
-        private IEnumerator ReleaseAfterDeath()
+        private async UniTask ReleaseAfterDeathAsync(CancellationToken cancellationToken)
         {
-            yield return _deathReleaseWait;
+            await UniTask.Delay(TimeSpan.FromSeconds(_deathReleaseDelay), cancellationToken: cancellationToken);
 
+            cancellationToken.ThrowIfCancellationRequested();
             OnReadyToRelease?.Invoke(this);
+        }
+
+        private void CancelDeathRelease()
+        {
+            if (_deathReleaseCts == null) return;
+
+            _deathReleaseCts.Cancel();
+            _deathReleaseCts.Dispose();
+            _deathReleaseCts = null;
         }
 
         private void HandleGameOver()

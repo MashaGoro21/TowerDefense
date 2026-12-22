@@ -1,4 +1,6 @@
-using System.Collections;
+using System;
+using System.Threading;
+using Cysharp.Threading.Tasks;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Pool;
@@ -13,11 +15,11 @@ namespace Factories
 
         private Dictionary<GameObject, ObjectPool<GameObject>> _pools;
         private float _effectLifeTime = 2f;
-        private WaitForSeconds _effectLifetimeWait;
+        private CancellationTokenSource _effectReleaseCts;
 
         private void Awake()
         {
-            _effectLifetimeWait = new WaitForSeconds(_effectLifeTime);
+            _effectReleaseCts = new CancellationTokenSource();
 
             _pools = new Dictionary<GameObject, ObjectPool<GameObject>>();
 
@@ -68,16 +70,27 @@ namespace Factories
             Destroy(effect);
         }
 
-        private IEnumerator ReleaseAfterDelay(GameObject effect, ObjectPool<GameObject> pool)
+        private async UniTask ReleaseAfterDelayAsync(
+            GameObject effect, 
+            ObjectPool<GameObject> pool,
+            CancellationToken cancellationToken)
         {
-            yield return _effectLifetimeWait;
+            await UniTask.Delay(TimeSpan.FromSeconds(_effectLifeTime), cancellationToken: cancellationToken);
 
+            cancellationToken.ThrowIfCancellationRequested();
             pool.Release(effect);
+        }
+
+        private void CancelEffectRelease()
+        {
+            _effectReleaseCts?.Cancel();
+            _effectReleaseCts?.Dispose();
+            _effectReleaseCts = null;
         }
 
         private void OnDestroy()
         {
-            StopAllCoroutines();
+            CancelEffectRelease();
 
             if (_pools == null) return;
 
@@ -114,7 +127,7 @@ namespace Factories
             effect.transform.SetPositionAndRotation(position, Quaternion.identity);
             effect.SetActive(true);
 
-            StartCoroutine(ReleaseAfterDelay(effect, pool));
+            ReleaseAfterDelayAsync(effect, pool, _effectReleaseCts.Token).Forget();
         }
     }
 }

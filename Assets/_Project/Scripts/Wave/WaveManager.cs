@@ -1,6 +1,7 @@
 using Models;
 using System;
-using System.Collections;
+using System.Threading;
+using Cysharp.Threading.Tasks;
 using UnityEngine;
 using System.Collections.Generic;
 using Zenject;
@@ -31,13 +32,12 @@ namespace Enemies
         private readonly HashSet<Enemy> _subscribedEnemies = new();
 
         private EnemySpawner _enemySpawner;
-        private WaitForSeconds _spawnWait;
         private WaveModel _model;
+        private CancellationTokenSource _wavesCts;
 
         private void Awake()
         {
             _model = new WaveModel(_enemiesPerWave);
-            _spawnWait = new WaitForSeconds(_spawnInterval);
         }
 
         private void Start()
@@ -48,12 +48,14 @@ namespace Enemies
                 return;
             }
 
-            StartCoroutine(PlayWaves());
+            _wavesCts = new CancellationTokenSource();
+
+            PlayWavesAsync(_wavesCts.Token).Forget();
         }
 
         private void OnDisable()
         {
-            StopAllCoroutines();
+            CancelWaves();
             ClearEnemySubscriptions();
         }
 
@@ -71,7 +73,7 @@ namespace Enemies
 
         public void StopWaves()
         {
-            StopAllCoroutines();
+            CancelWaves();
             ClearEnemySubscriptions();
 
             IsBetweenWaves = false;
@@ -79,49 +81,61 @@ namespace Enemies
             OnNextWaveTimerChanged?.Invoke();
         }
 
-        private IEnumerator PlayWaves()
+        private async UniTask PlayWavesAsync(CancellationToken cancellationToken)
         {
-            for (int i = 0; i < _model.TotalWaves; i++)
+            for(int i = 0; i < _model.TotalWaves; i++)
             {
                 _model.StartWave(i);
-                
+
                 OnWaveChanged?.Invoke();
                 OnEnemiesChanged?.Invoke();
 
-                while (EnemiesSpawned < EnemiesInWave)
+                while(EnemiesSpawned < EnemiesInWave)
                 {
+                    cancellationToken.ThrowIfCancellationRequested();
+
                     Enemy enemy = _enemySpawner.SpawnEnemy();
-                    if(_subscribedEnemies.Add(enemy))
+                    if (_subscribedEnemies.Add(enemy))
                         enemy.OnDied += OnEnemyDied;
                     _model.RegisterEnemySpawn();
 
-                    yield return _spawnWait;
-                }
+                    await UniTask.WaitUntil(() => _model.IsWaveCompleted, cancellationToken: cancellationToken);
 
-                yield return new WaitUntil(() => _model.IsWaveCompleted);
-                
-                _model.CompleteWave();
+                    _model.CompleteWave();
 
-                if (i < _model.TotalWaves - 1)
-                {
-                    IsBetweenWaves = true;
-                    TimeUntilNextWave = _timeBetweenWaves;
-
-                    while (TimeUntilNextWave > 0f)
+                    if(i < _model.TotalWaves - 1)
                     {
-                        TimeUntilNextWave -= Time.deltaTime;
+                        IsBetweenWaves = true;
+                        TimeUntilNextWave = _timeBetweenWaves;
+
+                        while(TimeUntilNextWave > 0f)
+                        {
+                            TimeUntilNextWave -= Time.deltaTime;
+                            OnNextWaveTimerChanged?.Invoke();
+
+                            await UniTask.NextFrame(cancellationToken: cancellationToken);
+                        }
+
+                        TimeUntilNextWave = 0f;
+                        IsBetweenWaves = false;
+
                         OnNextWaveTimerChanged?.Invoke();
-
-                        yield return null;
                     }
-
-                    TimeUntilNextWave = 0f;
-                    IsBetweenWaves = false;
-                    OnNextWaveTimerChanged?.Invoke();
                 }
-            }
 
-            OnAllWavesCompleted?.Invoke();
+                cancellationToken.ThrowIfCancellationRequested();
+
+                OnAllWavesCompleted?.Invoke();
+            }
+        }
+
+        private void CancelWaves()
+        {
+            if (_wavesCts == null) return;
+
+            _wavesCts.Cancel();
+            _wavesCts.Dispose();
+            _wavesCts = null;
         }
 
         private void OnEnemyDied(Enemy enemy)
